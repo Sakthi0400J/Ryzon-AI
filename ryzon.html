@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RYZON AI | Intelligent Digital Solutions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "background": "#0d0d0d",
+          "surface": "#131313",
+          "surface-container": "#1a1a1a",
+          "surface-container-low": "#161616",
+          "surface-container-high": "#222222",
+          "surface-container-lowest": "#0a0a0a",
+          "on-surface": "#e5e2e1",
+          "on-surface-variant": "#9aaa9a",
+          "primary": "#93d5a6",
+          "on-primary": "#00391d",
+          "primary-container": "#276842",
+          "on-primary-container": "#a1e4b4",
+          "secondary": "#4de082",
+          "outline": "#8a938a",
+          "outline-variant": "#2e3a2e",
+          "error": "#ffb4ab",
+        },
+        fontFamily: {
+          "display": ["Geist", "sans-serif"],
+          "sans": ["Inter", "sans-serif"],
+        },
+      },
+    },
+  }
+</script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: #0d0d0d; color: #e5e2e1; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: #0a0a0a; }
+  ::-webkit-scrollbar-thumb { background: #276842; border-radius: 10px; }
+
+  /* Loader */
+  #loader {
+    position: fixed; inset: 0; z-index: 10000;
+    background: #0d0d0d;
+    display: flex; align-items: center; justify-content: center;
+    transition: opacity 0.6s ease;
+  }
+  #loader.hidden { opacity: 0; pointer-events: none; }
+
+  /* Nav active indicator */
+  .nav-link { position: relative; transition: color 0.2s; }
+  .nav-link::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 2px; background: #93d5a6;
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+  .nav-link.active { color: #93d5a6; }
+
+  /* Glass card */
+  .glass-card {
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.07);
+    transition: border-color 0.35s ease, background 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .glass-card:hover {
+    border-color: rgba(147,213,166,0.4);
+    background: rgba(147,213,166,0.04);
+    transform: translateY(-5px);
+    box-shadow: 0 20px 60px rgba(147,213,166,0.08);
+  }
+
+  /* Service card */
+  .service-card {
+    position: relative;
+    background: #161616;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: border-color 0.4s ease, background 0.4s ease;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; width: 3px; height: 0;
+    background: #93d5a6;
+    transition: height 0.4s ease;
+  }
+  .service-card:hover { border-color: rgba(147,213,166,0.25); background: #1a1a1a; }
+  .service-card:hover::before { height: 100%; }
+  .service-card .explore-link { opacity: 0; transition: opacity 0.3s ease; }
+  .service-card:hover .explore-link { opacity: 1; }
+  .service-card .card-icon { transition: color 0.3s ease; }
+  .service-card:hover .card-icon { color: #93d5a6; }
+
+  /* Pulse animation */
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.1); }
+  }
+  .pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+  /* Reveal */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Tech badge hover */
+  .tech-col {
+    background: #131313; border: 1px solid rgba(255,255,255,0.05);
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .tech-col:hover { background: rgba(147,213,166,0.04); border-color: rgba(147,213,166,0.2); }
+
+  /* Timeline */
+  .timeline-line {
+    background: linear-gradient(90deg, #93d5a6 0%, rgba(147,213,166,0.05) 100%);
+  }
+  .timeline-dot {
+    box-shadow: 0 0 18px rgba(147,213,166,0.5);
+    background: #93d5a6;
+  }
+
+  /* FAQ details */
+  details { transition: border-color 0.2s; }
+  details[open] { border-color: rgba(147,213,166,0.4) !important; }
+  details summary::-webkit-details-marker { display: none; }
+  details .chevron { transition: transform 0.25s ease; }
+  details[open] .chevron { transform: rotate(180deg); }
+
+  /* Mobile menu */
+  #mobile-menu {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.35s ease;
+    background: rgba(13,13,13,0.98);
+    backdrop-filter: blur(16px);
+  }
+  #mobile-menu.open { max-height: 400px; }
+
+  /* Form inputs */
+  input, textarea {
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 14px 16px;
+    color: #e5e2e1;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+  }
+  input::placeholder, textarea::placeholder { color: #5a6a5a; }
+  input:focus, textarea:focus {
+    border-color: #93d5a6;
+    box-shadow: 0 0 0 3px rgba(147,213,166,0.08);
+  }
+  textarea { resize: vertical; }
+
+  /* Cursor */
+  .cursor {
+    width: 18px; height: 18px;
+    border: 1.5px solid #93d5a6;
+    border-radius: 50%;
+    position: fixed; pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.08s ease-out, opacity 0.2s;
+    mix-blend-mode: difference;
+  }
+
+  /* Section spacing helpers */
+  .section-pad { padding-top: 96px; padding-bottom: 96px; }
+  @media (max-width: 768px) { .section-pad { padding-top: 64px; padding-bottom: 64px; } }
+
+  /* Counter number */
+  .counter-num { font-family: 'Geist', sans-serif; font-weight: 700; font-size: clamp(36px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.03em; }
+
+  /* Spinning loader */
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spin { animation: spin 0.8s linear infinite; }
+
+  /* Hero gradient overlay */
+  .hero-overlay {
+    background: linear-gradient(to bottom, transparent 0%, rgba(13,13,13,0.3) 60%, #0d0d0d 100%);
+  }
+
+  /* Toast */
+  #toast {
+    position: fixed; bottom: 32px; right: 32px; z-index: 9998;
+    background: #276842; color: #fff;
+    padding: 12px 20px; border-radius: 8px;
+    font-size: 14px; font-family: 'Inter', sans-serif;
+    opacity: 0; transform: translateY(12px);
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+  }
+  #toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:16px;">
+    <div style="width:44px;height:44px;border:3px solid rgba(147,213,166,0.2);border-top-color:#93d5a6;border-radius:50%;" class="spin"></div>
+    <span style="font-family:'Geist',sans-serif;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#93d5a6;">Initializing RYZON AI</span>
+  </div>
+</div>
+
+<!-- Custom cursor (desktop only) -->
+<div class="cursor hidden md:block" id="cursor"></div>
+
+<!-- Toast notification -->
+<div id="toast">✓ Message sent successfully!</div>
+
+<!-- ══════════════════════════════════════ HEADER ══════════════════════════════════════ -->
+<header id="header" style="position:fixed;top:0;width:100%;z-index:100;transition:background 0.3s,border-color 0.3s;border-bottom:1px solid rgba(255,255,255,0.06);">
+  <nav style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,5vw,64px);height:72px;display:flex;align-items:center;justify-content:space-between;">
+    
+    <!-- Logo -->
+    <a href="#home" style="font-family:'Geist',sans-serif;font-size:22px;font-weight:800;color:#93d5a6;letter-spacing:-0.04em;text-decoration:none;">RYZON AI</a>
+
+    <!-- Desktop nav -->
+    <ul style="display:flex;gap:40px;list-style:none;" class="hidden md:flex">
+      <li><a href="#home" class="nav-link active" style="color:#93d5a6;font-size:13px;font-weight:600;letter-spacing:0.02em;text-decoration:none;font-family:'Geist',sans-serif;">Home</a></li>
+      <li><a href="#about" class="nav-link" style="color:#9aaa9a;font-size:13px;font-weight:500;text-decoration:none;font-family:'Geist',sans-serif;">About</a></li>
+      <li><a href="#services" class="nav-link" style="color:#9aaa9a;font-size:13px;font-weight:500;text-decoration:none;font-family:'Geist',sans-serif;">Services</a></li>
+      <li><a href="#technology" class="nav-link" style="color:#9aaa9a;font-size:13px;font-weight:500;text-decoration:none;font-family:'Geist',sans-serif;">Technology</a></li>
+    </ul>
+
+    <!-- CTA + mobile toggle -->
+    <div style="display:flex;align-items:center;gap:16px;">
+      <a href="#contact" class="hidden md:block" style="background:#276842;color:#a1e4b4;padding:10px 22px;border-radius:8px;font-size:13px;font-weight:700;font-family:'Geist',sans-serif;text-decoration:none;transition:background 0.2s;" onmouseover="this.style.background='#2f7a4d'" onmouseout="this.style.background='#276842'">Contact Us</a>
+      <!-- Hamburger -->
+      <button id="hamburger" class="md:hidden" style="background:none;border:none;cursor:pointer;padding:6px;color:#e5e2e1;" aria-label="Toggle menu">
+        <svg id="ham-icon" width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <rect x="2" y="5" width="18" height="2" rx="1" fill="currentColor"/>
+          <rect x="2" y="10" width="18" height="2" rx="1" fill="currentColor"/>
+          <rect x="2" y="15" width="18" height="2" rx="1" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu">
+    <div style="padding:20px clamp(20px,5vw,64px);display:flex;flex-direction:column;gap:4px;">
+      <a href="#home" class="mob-link" style="color:#93d5a6;font-size:15px;font-weight:600;font-family:'Geist',sans-serif;text-decoration:none;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);">Home</a>
+      <a href="#about" class="mob-link" style="color:#9aaa9a;font-size:15px;font-weight:500;font-family:'Geist',sans-serif;text-decoration:none;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);">About</a>
+      <a href="#services" class="mob-link" style="color:#9aaa9a;font-size:15px;font-weight:500;font-family:'Geist',sans-serif;text-decoration:none;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);">Services</a>
+      <a href="#technology" class="mob-link" style="color:#9aaa9a;font-size:15px;font-weight:500;font-family:'Geist',sans-serif;text-decoration:none;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);">Technology</a>
+      <a href="#contact" class="mob-link" style="color:#9aaa9a;font-size:15px;font-weight:500;font-family:'Geist',sans-serif;text-decoration:none;padding:10px 0;">Contact</a>
+    </div>
+  </div>
+</header>
+
+
+<!-- ══════════════════════════════════════ HERO ══════════════════════════════════════ -->
+<section id="home" style="position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding-top:72px;overflow:hidden;">
+
+  <!-- WebGL Background -->
+  <canvas id="hero-canvas" style="position:absolute;inset:0;width:100%;height:100%;display:block;"></canvas>
+
+  <!-- Gradient overlay -->
+  <div class="hero-overlay" style="position:absolute;inset:0;"></div>
+
+  <!-- Content -->
+  <div style="position:relative;z-index:10;text-align:center;padding:0 clamp(20px,5vw,64px);max-width:1100px;display:flex;flex-direction:column;align-items:center;gap:0;">
+    
+    <div style="display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(147,213,166,0.08);border:1px solid rgba(147,213,166,0.2);margin-bottom:28px;" class="reveal">
+      <span class="pulse-dot" style="width:7px;height:7px;border-radius:50%;background:#93d5a6;flex-shrink:0;"></span>
+      <span style="font-family:'Geist',sans-serif;font-size:11px;font-weight:600;color:#93d5a6;letter-spacing:0.1em;text-transform:uppercase;">The Next Evolution of Intelligence</span>
+    </div>
+
+    <h1 class="reveal" style="font-family:'Geist',sans-serif;font-size:clamp(40px,7vw,80px);font-weight:800;line-height:1.08;letter-spacing:-0.04em;color:#fff;margin-bottom:24px;transition-delay:0.1s;">
+      Building <em style="color:#93d5a6;font-style:italic;">Intelligent</em><br>Digital Solutions
+    </h1>
+
+    <p class="reveal" style="font-size:clamp(16px,2vw,19px);line-height:1.65;color:#9aaa9a;max-width:560px;margin-bottom:40px;transition-delay:0.2s;">
+      We architect elite AI systems that redefine performance, transparency, and scalability for the modern enterprise.
+    </p>
+
+    <div class="reveal" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;transition-delay:0.3s;">
+      <a href="#services" style="padding:14px 32px;background:#93d5a6;color:#00391d;font-family:'Geist',sans-serif;font-size:13px;font-weight:700;border-radius:8px;text-decoration:none;transition:filter 0.2s,transform 0.2s;box-shadow:0 8px 32px rgba(147,213,166,0.2);" onmouseover="this.style.filter='brightness(1.1)';this.style.transform='translateY(-1px)'" onmouseout="this.style.filter='brightness(1)';this.style.transform='translateY(0)'">Get Started</a>
+      <a href="#services" style="padding:14px 32px;background:transparent;color:#fff;font-family:'Geist',sans-serif;font-size:13px;font-weight:700;border-radius:8px;border:1px solid rgba(255,255,255,0.18);text-decoration:none;transition:border-color 0.2s,background 0.2s;" onmouseover="this.style.borderColor='rgba(147,213,166,0.4)';this.style.background='rgba(255,255,255,0.04)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.18)';this.style.background='transparent'">Explore Services</a>
+    </div>
+
+    <!-- Scroll cue -->
+    <div class="reveal" style="position:absolute;bottom:40px;left:50%;transform:translateX(-50%);transition-delay:0.6s;">
+      <div style="width:24px;height:38px;border:2px solid rgba(147,213,166,0.3);border-radius:12px;display:flex;align-items:flex-start;justify-content:center;padding-top:6px;">
+        <div style="width:4px;height:10px;background:#93d5a6;border-radius:2px;animation:scroll-dot 1.8s ease infinite;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+@keyframes scroll-dot {
+  0%   { transform: translateY(0); opacity: 1; }
+  80%  { transform: translateY(12px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+</style>
+
+
+<!-- ══════════════════════════════════════ STATS ══════════════════════════════════════ -->
+<section style="padding:72px clamp(20px,5vw,64px);background:#0a0a0a;border-top:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05);">
+  <div style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center;">
+    <div class="reveal">
+      <div class="counter-num" style="color:#93d5a6;" data-target="500" data-suffix="+">0+</div>
+      <p style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9aaa9a;margin-top:6px;font-family:'Geist',sans-serif;">Client Focused</p>
+    </div>
+    <div class="reveal" style="transition-delay:0.1s;border-left:1px solid rgba(255,255,255,0.06);border-right:1px solid rgba(255,255,255,0.06);">
+      <div class="counter-num" style="color:#93d5a6;" data-target="99" data-suffix="%">0%</div>
+      <p style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9aaa9a;margin-top:6px;font-family:'Geist',sans-serif;">AI Powered</p>
+    </div>
+    <div class="reveal" style="transition-delay:0.2s;">
+      <div class="counter-num" style="color:#93d5a6;">24/7</div>
+      <p style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9aaa9a;margin-top:6px;font-family:'Geist',sans-serif;">Enterprise Support</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════ ABOUT ══════════════════════════════════════ -->
+<section id="about" class="section-pad" style="padding-left:clamp(20px,5vw,64px);padding-right:clamp(20px,5vw,64px);">
+  <div style="max-width:1440px;margin:0 auto;">
+    <div class="reveal" style="margin-bottom:56px;">
+      <span style="font-family:'Geist',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#93d5a6;">Our DNA</span>
+      <h2 style="font-family:'Geist',sans-serif;font-size:clamp(28px,4vw,42px);font-weight:700;letter-spacing:-0.03em;color:#fff;margin-top:10px;">Engineered for Sophistication</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;">
+      
+      <div class="glass-card reveal" style="padding:36px 32px;border-radius:12px;transition-delay:0s;">
+        <span class="material-symbols-outlined" style="font-size:30px;color:#93d5a6;margin-bottom:20px;display:block;">bolt</span>
+        <h3 style="font-family:'Geist',sans-serif;font-size:18px;font-weight:600;color:#fff;margin-bottom:10px;letter-spacing:-0.02em;">Innovation</h3>
+        <p style="font-size:14px;line-height:1.65;color:#9aaa9a;">Pushing boundaries with cutting-edge neural architectures and research-grade models.</p>
+      </div>
+
+      <div class="glass-card reveal" style="padding:36px 32px;border-radius:12px;transition-delay:0.1s;">
+        <span class="material-symbols-outlined" style="font-size:30px;color:#93d5a6;margin-bottom:20px;display:block;">deployed_code</span>
+        <h3 style="font-family:'Geist',sans-serif;font-size:18px;font-weight:600;color:#fff;margin-bottom:10px;letter-spacing:-0.02em;">Custom Solutions</h3>
+        <p style="font-size:14px;line-height:1.65;color:#9aaa9a;">Tailored AI models designed specifically for your data, industry, and performance needs.</p>
+      </div>
+
+      <div class="glass-card reveal" style="padding:36px 32px;border-radius:12px;transition-delay:0.2s;">
+        <span class="material-symbols-outlined" style="font-size:30px;color:#93d5a6;margin-bottom:20px;display:block;">layers</span>
+        <h3 style="font-family:'Geist',sans-serif;font-size:18px;font-weight:600;color:#fff;margin-bottom:10px;letter-spacing:-0.02em;">Scalable Architecture</h3>
+        <p style="font-size:14px;line-height:1.65;color:#9aaa9a;">Robust infrastructures built to handle global traffic with zero-compromise reliability.</p>
+      </div>
+
+      <div class="glass-card reveal" style="padding:36px 32px;border-radius:12px;transition-delay:0.3s;">
+        <span class="material-symbols-outlined" style="font-size:30px;color:#93d5a6;margin-bottom:20px;display:block;">verified_user</span>
+        <h3 style="font-family:'Geist',sans-serif;font-size:18px;font-weight:600;color:#fff;margin-bottom:10px;letter-spacing:-0.02em;">Enterprise Ready</h3>
+        <p style="font-size:14px;line-height:1.65;color:#9aaa9a;">Security-first development meeting SOC 2, ISO 27001, and the highest industry standards.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════ SERVICES ══════════════════════════════════════ -->
+<section id="services" class="section-pad" style="background:#0a0a0a;padding-left:clamp(20px,5vw,64px);padding-right:clamp(20px,5vw,64px);">
+  <div style="max-width:1440px;margin:0 auto;">
+    <div class="reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:56px;">
+      <div>
+        <span style="font-family:'Geist',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#93d5a6;">Capabilities</span>
+        <h2 style="font-family:'Geist',sans-serif;font-size:clamp(28px,4vw,42px);font-weight:700;letter-spacing:-0.03em;color:#fff;margin-top:10px;">Comprehensive Intelligence</h2>
+      </div>
+      <a href="#contact" style="color:#93d5a6;font-size:13px;font-family:'Geist',sans-serif;font-weight:600;text-decoration:none;transition:opacity 0.2s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">View All Services →</a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:rgba(255,255,255,0.04);">
+
+      <div class="service-card reveal" style="padding:36px 32px;transition-delay:0s;">
+        <span class="material-symbols-outlined card-icon" style="font-size:36px;color:#5a6a5a;margin-bottom:18px;display:block;">psychology</span>
+        <h4 style="font-family:'Geist',sans-serif;font-size:17px;font-weight:600;color:#fff;margin-bottom:10px;letter-spacing:-0.02em;">AI Solutions</h4>
+        <p style="font-size:14px;line-height:1.65;color:#9aaa9a;margin-bottom:20px;">Specialized ML pipelines, LLM fine-tuning, and predictive modeling for business intelligence.</p>
+        <div class="explore-link" style="display:flex;align-items:center;gap:6px;color:#93d5a6;font-size:12px;font-family:'Geist',sans-serif;font-weight:700;letter-spacing:0.05em;">
+          <span>Explore Service</span>
+          <span class="material-symbols-outlined" style="font-size:14px;">arrow_forward</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal" style="padding:36px 32px;transition-delay:0.08s;">
+        <span class="material-symbols-outlined card-icon" style="font-size:36px;color:#5a6a5a;margin-bottom:18px;display:block;">terminal</span>
+        <h4 style="font-family:'Geist',sans-serif;font-size:17px;font-weight:600;color:#fff;margin-bottom:10px;letter-spacing:-0.02em;">Software Dev</h4>
+        <p style="font-size:14px;line-height:1.65;color:#9aaa9a;margin-bottom:20px;">Full-cycle software engineering focused on performance-critical applications and system integration.</p>
+        <div class="explore-link" style="display:flex;align-items:center;gap:6px;color:#93d5a6;font-size:12px;font-family:'Geist',sans-serif;font-weight:700;letter-spacing:0.05em;">
+          <span>Explore Service</span>
+          <span class="material-symbols-outlined" style="font-size:14px;">arrow_forward</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal" style="padding:36px 32px;transition-delay:0.16s;">
+        <span class="material-symbols-outlined card-icon" style="font-size:36px;color:#5a6a5a;margin-bottom:18px;display:block;">language</span>
+        <h4 style="font-family:'Geist',sans-serif;font-size:17px;font-weight:600;color:#fff;margin-bottom:10px;letter-spacing:-0.02em;">Web Development</h4>
+        <p style="font-size:14px;line-height:1.65;color:#9aaa9a;margin-bottom:20px;">Immersive, high-performance web experiences using the latest frameworks and modern design systems.</p>
+        <div class="explore-link" style="display:flex;align-items:center;gap:6px;color:#93d5a6;font-size:12px;font-family:'Geist',sans-serif;font-weight:700;letter-spacing:0.05em;">
+          <span>Explore Service</span>
+          <span class="material-symbols-outlined" style="font-size:14px;">arrow_forward</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal" style="padding:36px 32px;transition-delay:0.24s;">
+        <span class="material-symbols-outlined card-icon" style="font-size:36px;color:#5a6a5a;margin-bottom:18px;display:block;">analytics</span>
+        <h4 style="font-family:'Geist',sans-serif;font-size:17px;font-weight:600;color:#fff;margin-bottom:10px;letter-spacing:-0.02em;">Data & Analytics</h4>
+        <p style="font-size:14px;line-height:1.65;color:#9aaa9a;margin-bottom:20px;">Transforming raw data into actionable insights through real-time visualization and advanced processing.</p>
+        <div class="explore-link" style="display:flex;align-items:center;gap:6px;color:#93d5a6;font-size:12px;font-family:'Geist',sans-serif;font-weight:700;letter-spacing:0.05em;">
+          <span>Explore Service</span>
+          <span class="material-symbols-outlined" style="font-size:14px;">arrow_forward</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal" style="padding:36px 32px;transition-delay:0.32s;">
+        <span class="material-symbols-outlined card-icon" style="font-size:36px;color:#5a6a5a;margin-bottom:18px;display:block;">cloud_done</span>
+        <h4 style="font-family:'Geist',sans-serif;font-size:17px;font-weight:600;color:#fff;margin-bottom:10px;letter-spacing:-0.02em;">Cloud Solutions</h4>
+        <p style="font-size:14px;line-height:1.65;color:#9aaa9a;margin-bottom:20px;">Serverless and hybrid cloud deployments optimized for maximum uptime, security, and cost efficiency.</p>
+        <div class="explore-link" style="display:flex;align-items:center;gap:6px;color:#93d5a6;font-size:12px;font-family:'Geist',sans-serif;font-weight:700;letter-spacing:0.05em;">
+          <span>Explore Service</span>
+          <span class="material-symbols-outlined" style="font-size:14px;">arrow_forward</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal" style="padding:36px 32px;transition-delay:0.4s;">
+        <span class="material-symbols-outlined card-icon" style="font-size:36px;color:#5a6a5a;margin-bottom:18px;display:block;">precision_manufacturing</span>
+        <h4 style="font-family:'Geist',sans-serif;font-size:17px;font-weight:600;color:#fff;margin-bottom:10px;letter-spacing:-0.02em;">Automation</h4>
+        <p style="font-size:14px;line-height:1.65;color:#9aaa9a;margin-bottom:20px;">Intelligent process automation reducing operational overhead and eliminating human error at scale.</p>
+        <div class="explore-link" style="display:flex;align-items:center;gap:6px;color:#93d5a6;font-size:12px;font-family:'Geist',sans-serif;font-weight:700;letter-spacing:0.05em;">
+          <span>Explore Service</span>
+          <span class="material-symbols-outlined" style="font-size:14px;">arrow_forward</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════ TECHNOLOGY ══════════════════════════════════════ -->
+<section id="technology" class="section-pad" style="padding-left:clamp(20px,5vw,64px);padding-right:clamp(20px,5vw,64px);overflow:hidden;">
+  <div style="max-width:1440px;margin:0 auto;">
+    <div class="reveal" style="text-align:center;margin-bottom:56px;">
+      <span style="font-family:'Geist',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#93d5a6;">Our Stack</span>
+      <h2 style="font-family:'Geist',sans-serif;font-size:clamp(28px,4vw,42px);font-weight:700;letter-spacing:-0.03em;color:#fff;margin-top:10px;">State-of-the-Art Core</h2>
+    </div>
+    <div class="reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;">
+
+      <div class="tech-col" style="padding:28px 20px;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:16px;">
+        <span style="font-family:'Geist',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#9aaa9a;">AI / ML</span>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;">
+          <span style="padding:5px 10px;background:#222;font-size:11px;color:#e5e2e1;border-radius:4px;font-family:'Geist',sans-serif;">PyTorch</span>
+          <span style="padding:5px 10px;background:#222;font-size:11px;color:#e5e2e1;border-radius:4px;font-family:'Geist',sans-serif;">TensorFlow</span>
+          <span style="padding:5px 10px;background:#222;font-size:11px;color:#e5e2e1;border-radius:4px;font-family:'Geist',sans-serif;">JAX</span>
+        </div>
+      </div>
+
+      <div class="tech-col" style="padding:28px 20px;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:16px;">
+        <span style="font-family:'Geist',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#9aaa9a;">Frontend</span>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;">
+          <span style="padding:5px 10px;background:#222;font-size:11px;color:#e5e2e1;border-radius:4px;font-family:'Geist',sans-serif;">Next.js</span>
+          <span style="padding:5px 10px;background:#222;font-size:11px;color:#e5e2e1;border-radius:4px;font-family:'Geist',sans-serif;">Three.js</span>
+          <span style="padding:5px 10px;background:#222;font-size:11px;color:#e5e2e1;border-radius:4px;font-family:'Geist',sans-serif;">React</span>
+        </div>
+      </div>
+
+      <div class="tech-col" style="padding:28px 20px;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:16px;">
+        <span style="font-family:'Geist',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#9aaa9a;">Backend</span>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;">
+          <span style="padding:5px 10px;background:#222;font-size:11px;color:#e5e2e1;border-radius:4px;font-family:'Geist',sans-serif;">Go</span>
+          <span style="padding:5px 10px;background:#222;font-size:11px;color:#e5e2e1;border-radius:4px;font-family:'Geist',sans-serif;">Rust</span>
+          <span style="padding:5px 10px;background:#222;font-size:11px;color:#e5e2e1;border-radius:4px;font-family:'Geist',sans-serif;">Python</span>
+        </div>
+      </div>
+
+      <div class="tech-col" style="padding:28px 20px;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:16px;">
+        <span style="font-family:'Geist',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#9aaa9a;">Databases</span>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;">
+          <span style="padding:5px 10px;background:#222;font-size:11px;color:#e5e2e1;border-radius:4px;font-family:'Geist',sans-serif;">Pinecone</span>
+          <span style="padding:5px 10px;background:#222;font-size:11px;color:#e5e2e1;border-radius:4px;font-family:'Geist',sans-serif;">PostgreSQL</span>
+          <span style="padding:5px 10px;background:#222;font-size:11px;color:#e5e2e1;border-radius:4px;font-family:'Geist',sans-serif;">Redis</span>
+        </div>
+      </div>
+
+      <div class="tech-col" style="padding:28px 20px;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:16px;">
+        <span style="font-family:'Geist',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#9aaa9a;">Cloud</span>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;">
+          <span style="padding:5px 10px;background:#222;font-size:11px;color:#e5e2e1;border-radius:4px;font-family:'Geist',sans-serif;">AWS</span>
+          <span style="padding:5px 10px;background:#222;font-size:11px;color:#e5e2e1;border-radius:4px;font-family:'Geist',sans-serif;">Azure</span>
+          <span style="padding:5px 10px;background:#222;font-size:11px;color:#e5e2e1;border-radius:4px;font-family:'Geist',sans-serif;">GCP</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════ PROCESS ══════════════════════════════════════ -->
+<section class="section-pad" style="background:#0a0a0a;padding-left:clamp(20px,5vw,64px);padding-right:clamp(20px,5vw,64px);overflow:hidden;">
+  <div style="max-width:1440px;margin:0 auto;">
+    <div class="reveal" style="margin-bottom:64px;">
+      <span style="font-family:'Geist',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#93d5a6;">How We Work</span>
+      <h2 style="font-family:'Geist',sans-serif;font-size:clamp(28px,4vw,42px);font-weight:700;letter-spacing:-0.03em;color:#fff;margin-top:10px;">Execution Path</h2>
+    </div>
+
+    <!-- Desktop timeline -->
+    <div style="position:relative;" class="hidden md:block">
+      <div class="timeline-line" style="position:absolute;top:8px;left:8px;right:8px;height:1px;"></div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative;">
+
+        <div class="reveal" style="transition-delay:0s;">
+          <div class="timeline-dot" style="width:17px;height:17px;border-radius:50%;margin-bottom:24px;position:relative;z-index:1;flex-shrink:0;"></div>
+          <div style="padding-right:24px;">
+            <p style="font-family:'Geist',sans-serif;font-size:11px;font-weight:700;color:#93d5a6;letter-spacing:0.06em;margin-bottom:8px;">01</p>
+            <h5 style="font-family:'Geist',sans-serif;font-size:16px;font-weight:600;color:#fff;margin-bottom:8px;letter-spacing:-0.02em;">Discovery</h5>
+            <p style="font-size:13px;line-height:1.6;color:#9aaa9a;">Defining objectives and performing a thorough data landscape assessment.</p>
+          </div>
+        </div>
+
+        <div class="reveal" style="transition-delay:0.1s;">
+          <div class="timeline-dot" style="width:17px;height:17px;border-radius:50%;margin-bottom:24px;position:relative;z-index:1;"></div>
+          <div style="padding-right:24px;">
+            <p style="font-family:'Geist',sans-serif;font-size:11px;font-weight:700;color:#93d5a6;letter-spacing:0.06em;margin-bottom:8px;">02</p>
+            <h5 style="font-family:'Geist',sans-serif;font-size:16px;font-weight:600;color:#fff;margin-bottom:8px;letter-spacing:-0.02em;">Prototype</h5>
+            <p style="font-size:13px;line-height:1.6;color:#9aaa9a;">Rapid modeling and feasibility validation with tight feedback loops.</p>
+          </div>
+        </div>
+
+        <div class="reveal" style="transition-delay:0.2s;">
+          <div class="timeline-dot" style="width:17px;height:17px;border-radius:50%;margin-bottom:24px;position:relative;z-index:1;"></div>
+          <div style="padding-right:24px;">
+            <p style="font-family:'Geist',sans-serif;font-size:11px;font-weight:700;color:#93d5a6;letter-spacing:0.06em;margin-bottom:8px;">03</p>
+            <h5 style="font-family:'Geist',sans-serif;font-size:16px;font-weight:600;color:#fff;margin-bottom:8px;letter-spacing:-0.02em;">Deployment</h5>
+            <p style="font-size:13px;line-height:1.6;color:#9aaa9a;">Seamless integration into your existing enterprise ecosystem and infrastructure.</p>
+          </div>
+        </div>
+
+        <div class="reveal" style="transition-delay:0.3s;">
+          <div class="timeline-dot" style="width:17px;height:17px;border-radius:50%;margin-bottom:24px;position:relative;z-index:1;"></div>
+          <div>
+            <p style="font-family:'Geist',sans-serif;font-size:11px;font-weight:700;color:#93d5a6;letter-spacing:0.06em;margin-bottom:8px;">04</p>
+            <h5 style="font-family:'Geist',sans-serif;font-size:16px;font-weight:600;color:#fff;margin-bottom:8px;letter-spacing:-0.02em;">Growth</h5>
+            <p style="font-size:13px;line-height:1.6;color:#9aaa9a;">Continuous monitoring, model refinement, and performance optimization at scale.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile timeline -->
+    <div class="md:hidden" style="display:flex;flex-direction:column;gap:0;">
+      <div style="display:flex;gap:20px;padding-bottom:32px;position:relative;">
+        <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+          <div class="timeline-dot" style="width:15px;height:15px;border-radius:50%;flex-shrink:0;"></div>
+          <div style="width:1px;flex:1;background:linear-gradient(180deg,#93d5a6,rgba(147,213,166,0.05));margin-top:6px;"></div>
+        </div>
+        <div>
+          <p style="font-family:'Geist',sans-serif;font-size:11px;font-weight:700;color:#93d5a6;margin-bottom:6px;">01 Discovery</p>
+          <p style="font-size:14px;line-height:1.6;color:#9aaa9a;">Defining objectives and data landscape assessment.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:20px;padding-bottom:32px;">
+        <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+          <div class="timeline-dot" style="width:15px;height:15px;border-radius:50%;flex-shrink:0;"></div>
+          <div style="width:1px;flex:1;background:linear-gradient(180deg,#93d5a6,rgba(147,213,166,0.05));margin-top:6px;"></div>
+        </div>
+        <div>
+          <p style="font-family:'Geist',sans-serif;font-size:11px;font-weight:700;color:#93d5a6;margin-bottom:6px;">02 Prototype</p>
+          <p style="font-size:14px;line-height:1.6;color:#9aaa9a;">Rapid modeling and feasibility validation cycles.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:20px;padding-bottom:32px;">
+        <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+          <div class="timeline-dot" style="width:15px;height:15px;border-radius:50%;flex-shrink:0;"></div>
+          <div style="width:1px;flex:1;background:linear-gradient(180deg,#93d5a6,rgba(147,213,166,0.05));margin-top:6px;"></div>
+        </div>
+        <div>
+          <p style="font-family:'Geist',sans-serif;font-size:11px;font-weight:700;color:#93d5a6;margin-bottom:6px;">03 Deployment</p>
+          <p style="font-size:14px;line-height:1.6;color:#9aaa9a;">Integration into existing enterprise ecosystems.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:20px;">
+        <div class="timeline-dot" style="width:15px;height:15px;border-radius:50%;flex-shrink:0;margin-top:2px;"></div>
+        <div>
+          <p style="font-family:'Geist',sans-serif;font-size:11px;font-weight:700;color:#93d5a6;margin-bottom:6px;">04 Growth</p>
+          <p style="font-size:14px;line-height:1.6;color:#9aaa9a;">Continuous monitoring and recursive model refinement.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════ TESTIMONIAL + FAQ ══════════════════════════════════════ -->
+<section class="section-pad" style="padding-left:clamp(20px,5vw,64px);padding-right:clamp(20px,5vw,64px);">
+  <div style="max-width:1440px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:64px;align-items:start;">
+
+    <!-- Testimonial -->
+    <div class="reveal">
+      <span style="font-family:'Geist',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#93d5a6;">Feedback</span>
+      <h2 style="font-family:'Geist',sans-serif;font-size:clamp(24px,3vw,36px);font-weight:700;letter-spacing:-0.03em;color:#fff;margin-top:10px;margin-bottom:32px;">Client Perspectives</h2>
+      <div class="glass-card" style="padding:40px;border-radius:16px;position:relative;">
+        <span class="material-symbols-outlined" style="font-size:52px;color:rgba(147,213,166,0.15);position:absolute;top:24px;right:28px;font-variation-settings:'FILL' 1;user-select:none;">format_quote</span>
+        <p style="font-size:16px;line-height:1.7;color:#e5e2e1;font-style:italic;margin-bottom:28px;">"RYZON AI delivered a custom prediction model that outperformed our legacy systems by 40% within the first month. Their precision and reliability is genuinely unmatched."</p>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div style="width:44px;height:44px;border-radius:50%;background:#1f2f20;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <span class="material-symbols-outlined" style="font-size:22px;color:#93d5a6;">person</span>
+          </div>
+          <div>
+            <p style="font-family:'Geist',sans-serif;font-size:14px;font-weight:600;color:#fff;">Marcus Thorne</p>
+            <p style="font-size:12px;color:#9aaa9a;margin-top:2px;">CTO, Nexus Dynamics</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="reveal" style="transition-delay:0.15s;">
+      <span style="font-family:'Geist',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#93d5a6;">Inquiries</span>
+      <h2 style="font-family:'Geist',sans-serif;font-size:clamp(24px,3vw,36px);font-weight:700;letter-spacing:-0.03em;color:#fff;margin-top:10px;margin-bottom:32px;">General FAQ</h2>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+
+        <details style="background:#161616;border:1px solid rgba(255,255,255,0.06);border-radius:10px;overflow:hidden;">
+          <summary style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:18px 20px;list-style:none;-webkit-appearance:none;">
+            <span style="font-family:'Geist',sans-serif;font-size:14px;font-weight:600;color:#fff;">How secure is my data?</span>
+            <span class="material-symbols-outlined chevron" style="font-size:20px;color:#93d5a6;flex-shrink:0;">expand_more</span>
+          </summary>
+          <div style="padding:0 20px 18px;font-size:14px;line-height:1.7;color:#9aaa9a;border-top:1px solid rgba(255,255,255,0.05);padding-top:16px;">
+            We implement end-to-end encryption and SOC 2 Type II compliant storage for all client datasets. Your data never leaves our secure environment unless explicitly authorized.
+          </div>
+        </details>
+
+        <details style="background:#161616;border:1px solid rgba(255,255,255,0.06);border-radius:10px;overflow:hidden;">
+          <summary style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:18px 20px;list-style:none;-webkit-appearance:none;">
+            <span style="font-family:'Geist',sans-serif;font-size:14px;font-weight:600;color:#fff;">Do you offer on-premise solutions?</span>
+            <span class="material-symbols-outlined chevron" style="font-size:20px;color:#93d5a6;flex-shrink:0;">expand_more</span>
+          </summary>
+          <div style="padding:0 20px 18px;font-size:14px;line-height:1.7;color:#9aaa9a;border-top:1px solid rgba(255,255,255,0.05);padding-top:16px;">
+            Yes. RYZON AI can deploy proprietary models within your internal server infrastructure for maximum data sovereignty and compliance with internal policies.
+          </div>
+        </details>
+
+        <details style="background:#161616;border:1px solid rgba(255,255,255,0.06);border-radius:10px;overflow:hidden;">
+          <summary style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:18px 20px;list-style:none;-webkit-appearance:none;">
+            <span style="font-family:'Geist',sans-serif;font-size:14px;font-weight:600;color:#fff;">What industries do you serve?</span>
+            <span class="material-symbols-outlined chevron" style="font-size:20px;color:#93d5a6;flex-shrink:0;">expand_more</span>
+          </summary>
+          <div style="padding:0 20px 18px;font-size:14px;line-height:1.7;color:#9aaa9a;border-top:1px solid rgba(255,255,255,0.05);padding-top:16px;">
+            We work across fintech, healthcare, logistics, e-commerce, and enterprise SaaS. Our domain-agnostic architecture means we adapt quickly to any industry's unique data and compliance requirements.
+          </div>
+        </details>
+
+        <details style="background:#161616;border:1px solid rgba(255,255,255,0.06);border-radius:10px;overflow:hidden;">
+          <summary style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:18px 20px;list-style:none;-webkit-appearance:none;">
+            <span style="font-family:'Geist',sans-serif;font-size:14px;font-weight:600;color:#fff;">How long does a typical project take?</span>
+            <span class="material-symbols-outlined chevron" style="font-size:20px;color:#93d5a6;flex-shrink:0;">expand_more</span>
+          </summary>
+          <div style="padding:0 20px 18px;font-size:14px;line-height:1.7;color:#9aaa9a;border-top:1px solid rgba(255,255,255,0.05);padding-top:16px;">
+            Most engagements run 6–16 weeks from discovery to production deployment, depending on data readiness and integration complexity. We share detailed timelines after the initial discovery call.
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════ CONTACT ══════════════════════════════════════ -->
+<section id="contact" class="section-pad" style="background:#0a0a0a;padding-left:clamp(20px,5vw,64px);padding-right:clamp(20px,5vw,64px);">
+  <div style="max-width:1440px;margin:0 auto;">
+    <div class="glass-card reveal" style="border-radius:20px;padding:clamp(32px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:48px;align-items:center;">
+
+      <div>
+        <h2 style="font-family:'Geist',sans-serif;font-size:clamp(28px,4vw,46px);font-weight:800;letter-spacing:-0.04em;color:#fff;line-height:1.1;margin-bottom:16px;">Let's Build Something <span style="color:#93d5a6;">Intelligent</span></h2>
+        <p style="font-size:16px;line-height:1.65;color:#9aaa9a;margin-bottom:36px;max-width:380px;">Ready to transform your operations with elite AI? Our engineers are standing by to architect your next breakthrough.</p>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;align-items:center;gap:12px;color:#9aaa9a;">
+            <span class="material-symbols-outlined" style="font-size:18px;color:#93d5a6;flex-shrink:0;">mail</span>
+            <span style="font-size:14px;">contact@ryzon.ai</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;color:#9aaa9a;">
+            <span class="material-symbols-outlined" style="font-size:18px;color:#93d5a6;flex-shrink:0;">location_on</span>
+            <span style="font-size:14px;">Innovation Hub, Silicon Valley</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;color:#9aaa9a;">
+            <span class="material-symbols-outlined" style="font-size:18px;color:#93d5a6;flex-shrink:0;">schedule</span>
+            <span style="font-size:14px;">Mon–Fri, 9am–6pm PST</span>
+          </div>
+        </div>
+      </div>
+
+      <form id="contact-form" style="display:flex;flex-direction:column;gap:14px;" novalidate>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <input type="text" name="name" placeholder="Full Name" required autocomplete="name"/>
+          <input type="email" name="email" placeholder="Email Address" required autocomplete="email"/>
+        </div>
+        <input type="text" name="company" placeholder="Company Name" autocomplete="organization"/>
+        <textarea name="message" rows="5" placeholder="Tell us about your project" required></textarea>
+        <button type="submit" id="submit-btn" style="background:#93d5a6;color:#00391d;padding:16px 24px;border-radius:8px;font-family:'Geist',sans-serif;font-size:14px;font-weight:700;border:none;cursor:pointer;transition:filter 0.2s,transform 0.2s;box-shadow:0 6px 24px rgba(147,213,166,0.2);" onmouseover="this.style.filter='brightness(1.08)';this.style.transform='translateY(-1px)'" onmouseout="this.style.filter='brightness(1)';this.style.transform='translateY(0)'">
+          Send Message
+        </button>
+        <p id="form-error" style="font-size:12px;color:#ffb4ab;display:none;font-family:'Geist',sans-serif;"></p>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════ FOOTER ══════════════════════════════════════ -->
+<footer style="background:#080808;border-top:1px solid rgba(255,255,255,0.05);padding:64px clamp(20px,5vw,64px) 32px;">
+  <div style="max-width:1440px;margin:0 auto;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;margin-bottom:48px;">
+
+      <div>
+        <div style="font-family:'Geist',sans-serif;font-size:20px;font-weight:800;color:#93d5a6;letter-spacing:-0.04em;margin-bottom:14px;">RYZON AI</div>
+        <p style="font-size:13px;line-height:1.65;color:#9aaa9a;max-width:220px;">Building the intelligent infrastructure for tomorrow's enterprise leaders.</p>
+        <div style="display:flex;gap:12px;margin-top:20px;">
+          <a href="#" style="width:34px;height:34px;border-radius:8px;background:#161616;border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;color:#9aaa9a;text-decoration:none;transition:border-color 0.2s,color 0.2s;font-size:14px;" title="LinkedIn" onmouseover="this.style.borderColor='rgba(147,213,166,0.4)';this.style.color='#93d5a6'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)';this.style.color='#9aaa9a'">
+            <span class="material-symbols-outlined" style="font-size:16px;">link</span>
+          </a>
+          <a href="#" style="width:34px;height:34px;border-radius:8px;background:#161616;border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;color:#9aaa9a;text-decoration:none;transition:border-color 0.2s,color 0.2s;" title="Twitter/X" onmouseover="this.style.borderColor='rgba(147,213,166,0.4)';this.style.color='#93d5a6'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)';this.style.color='#9aaa9a'">
+            <span class="material-symbols-outlined" style="font-size:16px;">alternate_email</span>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h6 style="font-family:'Geist',sans-serif;font-size:11px;font-weight:700;color:#fff;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;">Company</h6>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+          <li><a href="#home" style="font-size:13px;color:#9aaa9a;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#93d5a6'" onmouseout="this.style.color='#9aaa9a'">Home</a></li>
+          <li><a href="#about" style="font-size:13px;color:#9aaa9a;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#93d5a6'" onmouseout="this.style.color='#9aaa9a'">About Us</a></li>
+          <li><a href="#" style="font-size:13px;color:#9aaa9a;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#93d5a6'" onmouseout="this.style.color='#9aaa9a'">Careers</a></li>
+          <li><a href="#" style="font-size:13px;color:#9aaa9a;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#93d5a6'" onmouseout="this.style.color='#9aaa9a'">Blog</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h6 style="font-family:'Geist',sans-serif;font-size:11px;font-weight:700;color:#fff;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;">Services</h6>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+          <li><a href="#services" style="font-size:13px;color:#9aaa9a;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#93d5a6'" onmouseout="this.style.color='#9aaa9a'">AI Engineering</a></li>
+          <li><a href="#services" style="font-size:13px;color:#9aaa9a;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#93d5a6'" onmouseout="this.style.color='#9aaa9a'">Cloud Architecture</a></li>
+          <li><a href="#services" style="font-size:13px;color:#9aaa9a;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#93d5a6'" onmouseout="this.style.color='#9aaa9a'">Data Strategy</a></li>
+          <li><a href="#services" style="font-size:13px;color:#9aaa9a;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#93d5a6'" onmouseout="this.style.color='#9aaa9a'">Automation</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h6 style="font-family:'Geist',sans-serif;font-size:11px;font-weight:700;color:#fff;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;">Newsletter</h6>
+        <p style="font-size:13px;color:#9aaa9a;line-height:1.6;margin-bottom:14px;">Stay ahead with AI insights and product updates.</p>
+        <div style="display:flex;gap:8px;">
+          <input type="email" id="newsletter-email" placeholder="your@email.com" style="flex:1;min-width:0;border-radius:8px;padding:10px 12px;font-size:13px;"/>
+          <button id="newsletter-btn" style="background:#276842;color:#a1e4b4;padding:10px 16px;border-radius:8px;border:none;cursor:pointer;font-family:'Geist',sans-serif;font-size:12px;font-weight:700;white-space:nowrap;transition:background 0.2s;" onmouseover="this.style.background='#2f7a4d'" onmouseout="this.style.background='#276842'">Join</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="padding-top:24px;border-top:1px solid rgba(255,255,255,0.05);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <span style="font-size:12px;color:#5a6a5a;font-family:'Geist',sans-serif;">© 2025 RYZON AI. All rights reserved.</span>
+      <div style="display:flex;gap:20px;">
+        <a href="#" style="font-size:12px;color:#5a6a5a;text-decoration:none;transition:color 0.2s;font-family:'Geist',sans-serif;" onmouseover="this.style.color='#93d5a6'" onmouseout="this.style.color='#5a6a5a'">Privacy Policy</a>
+        <a href="#" style="font-size:12px;color:#5a6a5a;text-decoration:none;transition:color 0.2s;font-family:'Geist',sans-serif;" onmouseover="this.style.color='#93d5a6'" onmouseout="this.style.color='#5a6a5a'">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════════ SCRIPTS ══════════════════════════════════════ -->
+<script>
+// ─── Loader ───
+window.addEventListener('load', () => {
+  const loader = document.getElementById('loader');
+  setTimeout(() => {
+    loader.classList.add('hidden');
+    setTimeout(() => loader.remove(), 700);
+  }, 900);
+});
+
+// ─── WebGL Hero Background ───
+(function () {
+  const canvas = document.getElementById('hero-canvas');
+  function syncSize() {
+    const w = canvas.clientWidth || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  }
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(syncSize).observe(canvas);
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+
+  const vs = `attribute vec2 a_pos; varying vec2 v_uv;
+  void main(){ v_uv=a_pos*.5+.5; gl_Position=vec4(a_pos,0.,1.); }`;
+  const fs = `precision highp float;
+  varying vec2 v_uv; uniform float u_t; uniform vec2 u_res; uniform vec2 u_mouse;
+  float noise(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
+  void main(){
+    vec2 uv=v_uv; vec2 c=uv-.5; c.x*=u_res.x/u_res.y;
+    vec3 col=vec3(0.012,0.012,0.012);
+    vec2 ms=(u_mouse/u_res-.5); ms.x*=u_res.x/u_res.y;
+    float d1=length(c-vec2(sin(u_t*.45)*.38+ms.x*.06, cos(u_t*.32)*.28+ms.y*.06));
+    float d2=length(c-vec2(cos(u_t*.37)*.46, sin(u_t*.55)*.22));
+    float d3=length(c-vec2(sin(u_t*.28)*.2+cos(u_t*.6)*.25, sin(u_t*.5)*.35));
+    col+=.045/(d1+.08)*vec3(.15,.42,.26);
+    col+=.06/(d2+.12)*vec3(.0,.88,.56);
+    col+=.025/(d3+.1)*vec3(.3,.8,.5);
+    col+=noise(uv+u_t*.007)*.012;
+    float vig=1.-length(c)*.85; col*=clamp(vig,0.,1.);
+    col=min(col,vec3(1.));
+    gl_FragColor=vec4(col,1.);
+  }`;
+
+  function mkShader(type, src) {
+    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, mkShader(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, mkShader(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog); gl.useProgram(prog);
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_pos');
+  gl.enableVertexAttribArray(pos); gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+
+  const uT = gl.getUniformLocation(prog, 'u_t');
+  const uR = gl.getUniformLocation(prog, 'u_res');
+  const uM = gl.getUniformLocation(prog, 'u_mouse');
+  let mx = canvas.width/2, my = canvas.height/2;
+
+  window.addEventListener('mousemove', e => {
+    const r = canvas.getBoundingClientRect();
+    mx = (e.clientX - r.left) / r.width * canvas.width;
+    my = (1 - (e.clientY - r.top) / r.height) * canvas.height;
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform1f(uT, t * 0.001);
+    gl.uniform2f(uR, canvas.width, canvas.height);
+    gl.uniform2f(uM, mx, my);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+
+// ─── Scroll-aware header ───
+(function () {
+  const header = document.getElementById('header');
+  function onScroll() {
+    if (window.scrollY > 40) {
+      header.style.background = 'rgba(10,10,10,0.92)';
+      header.style.backdropFilter = 'blur(16px)';
+    } else {
+      header.style.background = 'rgba(13,13,13,0.2)';
+      header.style.backdropFilter = 'blur(12px)';
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+
+// ─── Active nav link on scroll ───
+(function () {
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-link');
+  function update() {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    links.forEach(l => {
+      l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+
+// ─── Mobile menu ───
+(function () {
+  const btn = document.getElementById('hamburger');
+  const menu = document.getElementById('mobile-menu');
+  let open = false;
+  btn.addEventListener('click', () => {
+    open = !open;
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+  });
+  document.querySelectorAll('.mob-link').forEach(l => {
+    l.addEventListener('click', () => { open = false; menu.classList.remove('open'); });
+  });
+})();
+
+// ─── Scroll reveal ───
+(function () {
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => obs.observe(el));
+})();
+
+// ─── Counter animation ───
+(function () {
+  const els = document.querySelectorAll('[data-target]');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const end = parseInt(el.getAttribute('data-target'));
+      const suffix = el.getAttribute('data-suffix') || '';
+      if (isNaN(end)) return;
+      let cur = 0;
+      const step = end / 60;
+      const tick = () => {
+        cur = Math.min(cur + step, end);
+        el.textContent = Math.round(cur) + suffix;
+        if (cur < end) requestAnimationFrame(tick);
+      };
+      tick();
+      obs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  els.forEach(el => obs.observe(el));
+})();
+
+// ─── Custom cursor (desktop) ───
+(function () {
+  const cursor = document.getElementById('cursor');
+  if (!cursor) return;
+  let cx = -100, cy = -100;
+  document.addEventListener('mousemove', e => {
+    cx = e.clientX; cy = e.clientY;
+    cursor.style.left = cx + 'px';
+    cursor.style.top = cy + 'px';
+  });
+  document.addEventListener('mouseleave', () => { cursor.style.opacity = '0'; });
+  document.addEventListener('mouseenter', () => { cursor.style.opacity = '1'; });
+})();
+
+// ─── Contact form ───
+(function () {
+  const form = document.getElementById('contact-form');
+  const errEl = document.getElementById('form-error');
+  const btn = document.getElementById('submit-btn');
+  const toast = document.getElementById('toast');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    errEl.style.display = 'none';
+    const data = new FormData(form);
+    const name = data.get('name').trim();
+    const email = data.get('email').trim();
+    const message = data.get('message').trim();
+
+    if (!name) { showErr('Please enter your full name.'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showErr('Please enter a valid email address.'); return; }
+    if (!message) { showErr('Please tell us about your project.'); return; }
+
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+
+    setTimeout(() => {
+      form.reset();
+      btn.textContent = 'Send Message';
+      btn.disabled = false;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3500);
+    }, 1200);
+  });
+
+  function showErr(msg) { errEl.textContent = msg; errEl.style.display = 'block'; }
+})();
+
+// ─── Newsletter ───
+(function () {
+  const btn = document.getElementById('newsletter-btn');
+  const inp = document.getElementById('newsletter-email');
+  const toast = document.getElementById('toast');
+  btn.addEventListener('click', () => {
+    const v = inp.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { inp.style.borderColor = '#ffb4ab'; return; }
+    inp.style.borderColor = '';
+    inp.value = '';
+    toast.textContent = '✓ You\'re subscribed!';
+    toast.classList.add('show');
+    setTimeout(() => { toast.classList.remove('show'); toast.textContent = '✓ Message sent successfully!'; }, 3000);
+  });
+})();
+
+// ─── Glass card 3D tilt ───
+(function () {
+  document.querySelectorAll('.glass-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const cx = r.width / 2, cy = r.height / 2;
+      card.style.transform = `perspective(900px) rotateX(${(y-cy)/18}deg) rotateY(${(cx-x)/18}deg) translateY(-5px)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+})();
+
+// ─── Smooth scroll for all anchor links ───
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+
+// ─── Respect reduced motion ───
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+}
+</script>
+</body>
+</html>
